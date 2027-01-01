@@ -90,10 +90,13 @@ create policy "Authenticated staff can upload student photos"
   to authenticated
   with check (bucket_id = 'student-photos');
 
+drop policy if exists "Public can upload request photos" on storage.objects;
 create policy "Public can upload request photos"
   on storage.objects for insert
-  with check (bucket_id = 'student-photos' and (storage.foldername(name))[1] = 'requests');
+  to anon, authenticated
+  with check (bucket_id = 'student-photos' and name like 'requests/%');
 
+drop policy if exists "Authenticated staff can update student photos" on storage.objects;
 create policy "Authenticated staff can update student photos"
   on storage.objects for update
   to authenticated
@@ -112,14 +115,19 @@ create table if not exists public.admission_requests (
   created_at timestamptz not null default now()
 );
 
+alter table public.admission_requests add column if not exists photo text not null default '';
+
 create index if not exists idx_requests_status on public.admission_requests(status);
 
 alter table public.admission_requests enable row level security;
 
+drop policy if exists "Public can submit admission requests" on public.admission_requests;
 create policy "Public can submit admission requests"
   on public.admission_requests for insert
+  to anon, authenticated
   with check (true);
 
+drop policy if exists "Authenticated staff can manage admission requests" on public.admission_requests;
 create policy "Authenticated staff can manage admission requests"
   on public.admission_requests for all
   to authenticated
