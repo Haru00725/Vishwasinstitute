@@ -221,7 +221,7 @@ const PhysicalCertificate = forwardRef<HTMLDivElement, Props>(function PhysicalC
               )}
             </div>
             <div className="w-48 border-t border-slate-700 pt-1 text-xs font-bold uppercase text-[#0f294a]">
-              Director / Signatory
+              Director
             </div>
           </div>
         </div>
