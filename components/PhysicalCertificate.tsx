@@ -18,6 +18,7 @@ interface Props {
 
 /**
  * A4 Landscape (1123 x 794 px @ 96 DPI) physical certificate template.
+ * Uses explicit block/flex spacing so html2canvas PDF capture aligns cleanly without text overlap.
  */
 const PhysicalCertificate = forwardRef<HTMLDivElement, Props>(function PhysicalCertificate(
   {
@@ -65,13 +66,13 @@ const PhysicalCertificate = forwardRef<HTMLDivElement, Props>(function PhysicalC
             className="pointer-events-none absolute inset-0 h-full w-full"
             preserveAspectRatio="none"
           >
-            <polygon points="0,0 220,0 0,220" fill="#0f294a" />
-            <polygon points="0,0 175,0 0,175" fill="#0e7490" />
-            <polygon points="0,0 120,0 0,120" fill="#14b8a6" />
+            <polygon points="0,0 200,0 0,200" fill="#0f294a" />
+            <polygon points="0,0 160,0 0,160" fill="#0e7490" />
+            <polygon points="0,0 110,0 0,110" fill="#14b8a6" />
 
-            <polygon points="1123,794 1003,794 1123,674" fill="#0f294a" />
-            <polygon points="1123,794 1033,794 1123,704" fill="#0e7490" />
-            <polygon points="1123,794 1063,794 1123,734" fill="#14b8a6" />
+            <polygon points="1123,794 1013,794 1123,684" fill="#0f294a" />
+            <polygon points="1123,794 1043,794 1123,714" fill="#0e7490" />
+            <polygon points="1123,794 1073,794 1123,744" fill="#14b8a6" />
           </svg>
         </>
       )}
@@ -84,74 +85,75 @@ const PhysicalCertificate = forwardRef<HTMLDivElement, Props>(function PhysicalC
         </div>
       </div>
 
-      <div className="relative z-10 flex h-full flex-col justify-between px-16 py-7">
-        {/* Top Logos: Centered Bigger Vishwas Institute Logo + Bigger MSME Logo on Right */}
-        <div className="grid grid-cols-3 items-center">
-          <div />
-          <div className="flex justify-center">
-            <img
-              src={logoUrl}
-              alt={institute.name}
-              crossOrigin="anonymous"
-              className="h-32 w-32 object-contain"
-            />
-          </div>
-          <div className="flex justify-end pr-2">
-            <img
-              src={msmeUrl}
-              alt="MSME"
-              crossOrigin="anonymous"
-              className="h-24 w-auto object-contain"
-            />
-          </div>
+      <div className="relative z-10 flex h-full flex-col justify-between px-14 py-8">
+        {/* Top Row: Centered Vishwas Institute Logo + MSME Logo on Right */}
+        <div className="relative flex h-28 items-center justify-center">
+          <img
+            src={logoUrl}
+            alt={institute.name}
+            crossOrigin="anonymous"
+            className="h-28 w-28 object-contain"
+          />
+          <img
+            src={msmeUrl}
+            alt="MSME"
+            crossOrigin="anonymous"
+            className="absolute right-4 top-1 h-24 w-auto object-contain"
+          />
         </div>
 
-        {/* Middle Row: QR (Left) + Vishwas Institute Heading & Diploma Content (Center) + Photo (Right) */}
-        <div className="flex items-center justify-between gap-7">
+        {/* Middle Row: QR (Left) + Institute & Diploma Content (Center) + Photo (Right) */}
+        <div className="flex items-center justify-between gap-6">
           {/* Left: Certificate No & QR */}
-          <div className="flex w-44 flex-col items-center text-center">
-            <p className="mb-1.5 text-xs font-bold text-slate-700">Cert No.: {certId}</p>
+          <div className="flex w-40 shrink-0 flex-col items-center text-center">
+            <p className="mb-1.5 text-xs font-bold leading-tight text-slate-700">Cert No.: {certId}</p>
             <div className="border-2 border-[#0f294a] bg-white p-1.5">
               {qrSrc ? (
-                <img src={qrSrc} alt={`QR for ${certId}`} className="h-32 w-32" />
+                <img src={qrSrc} alt={`QR for ${certId}`} className="h-28 w-28" />
               ) : (
-                <div className="h-32 w-32 bg-slate-100" />
+                <div className="h-28 w-28 bg-slate-100" />
               )}
             </div>
-            <p className="mt-1.5 text-[11px] font-semibold text-[#0e7490]">Scan for E-Certificate</p>
+            <p className="mt-1.5 text-[11px] font-semibold leading-tight text-[#0e7490]">
+              Scan for E-Certificate
+            </p>
           </div>
 
-          {/* Center: Vishwas Institute Title above Diploma + Student & Course Details */}
-          <div className="flex-1 text-center">
-            <h1 className="text-4xl font-black tracking-wide text-[#0f172a] uppercase">
+          {/* Center: Institute Title above Diploma + Student & Course Details */}
+          <div className="min-w-0 flex-1 text-center">
+            <h1 className="text-3xl font-black leading-tight tracking-wide text-[#0f172a] uppercase">
               {institute.name}
             </h1>
-            <p className="text-xs font-semibold text-slate-700">
+            <p className="mt-1 text-[11px] font-semibold leading-tight text-slate-700">
               Registered Under Ministry of MSME, Government of India · REGISTRATION NO. {institute.udyam}
             </p>
 
-            <h2 className="mt-2 text-5xl font-black tracking-wide text-[#0f172a]">
+            <h2 className="mt-2 text-4xl font-black leading-tight tracking-wide text-[#0f172a]">
               Diploma
             </h2>
-            <p className="mt-1 text-sm italic text-slate-600">This is Certificate awarded To</p>
+            <p className="mt-1 text-xs italic leading-tight text-slate-600">
+              This is Certificate awarded To
+            </p>
 
-            <div className="mx-auto mt-1.5 max-w-2xl border-y-2 border-slate-800 py-1.5">
-              <p className="text-2xl font-extrabold tracking-wide text-[#0f294a] uppercase">
+            <div className="mx-auto mt-2 max-w-xl border-b-2 border-t-2 border-slate-800 py-2">
+              <p className="text-xl font-extrabold leading-tight tracking-wide text-[#0f294a] uppercase">
                 {student.name} {student.relation} {student.fatherName}
               </p>
             </div>
 
-            <p className="mt-2 text-sm italic text-slate-600">has Completed the Course of</p>
-            <p className="mt-0.5 text-lg font-extrabold tracking-wide text-[#0f172a] uppercase">
+            <p className="mt-2 text-xs italic leading-tight text-slate-600">
+              has Completed the Course of
+            </p>
+            <p className="mt-1 text-base font-extrabold leading-tight tracking-wide text-[#0f172a] uppercase">
               {courseDisplay}
             </p>
-            <p className="mt-1 text-xs font-bold uppercase text-slate-700">
-              (COURSE DURATION : {student.duration.toUpperCase()}) &nbsp;·&nbsp; (COURSE PERIOD :{" "}
+            <p className="mt-1.5 text-[11px] font-bold leading-snug uppercase text-slate-700">
+              (COURSE DURATION : {student.duration.toUpperCase()}) · (COURSE PERIOD :{" "}
               {formatDate(student.startDate).toUpperCase()} TO {formatDate(student.endDate).toUpperCase()})
               {student.batch ? ` · (SHIFT : ${student.batch.toUpperCase()})` : ""}
             </p>
 
-            <p className="mt-1.5 text-base italic text-slate-700">
+            <p className="mt-1.5 text-sm italic leading-snug text-slate-700">
               Has passed the prescribed examination with{" "}
               <span className="font-bold not-italic text-[#0f294a]">
                 Grade {student.grade ?? "—"} (with {student.percentage ?? "—"}% marks)
@@ -159,16 +161,16 @@ const PhysicalCertificate = forwardRef<HTMLDivElement, Props>(function PhysicalC
               at our authorised study centre
             </p>
 
-            <div className="mx-auto mt-1.5 max-w-xl border-y border-slate-700 py-1">
-              <p className="text-xs font-bold tracking-wider text-[#0f172a] uppercase">
+            <div className="mx-auto mt-2 max-w-xl border-b border-t border-slate-700 py-1.5">
+              <p className="text-[11px] font-bold leading-snug tracking-wide text-[#0f172a] uppercase">
                 {institute.name} · {institute.address}
               </p>
             </div>
           </div>
 
           {/* Right: Student Photo */}
-          <div className="flex w-44 flex-col items-center">
-            <div className="h-44 w-36 overflow-hidden border-2 border-slate-800 bg-slate-100 shadow-sm">
+          <div className="flex w-40 shrink-0 flex-col items-center">
+            <div className="h-40 w-32 overflow-hidden border-2 border-slate-800 bg-slate-100">
               {student.photo && (
                 <img
                   src={student.photo}
@@ -178,49 +180,53 @@ const PhysicalCertificate = forwardRef<HTMLDivElement, Props>(function PhysicalC
                 />
               )}
             </div>
-            <p className="mt-1.5 text-xs font-semibold text-slate-600">
+            <p className="mt-1.5 text-xs font-semibold leading-tight text-slate-600">
               Issued: {formatDate(student.issueDate)}
             </p>
           </div>
         </div>
 
-        {/* Footer: Stamp above Date of Issue (Left) | Online Verification (Center Bottom) | Director Signature (Right) */}
-        <div className="grid grid-cols-[1fr_2fr_1fr] items-end gap-4 px-4">
+        {/* Footer: Stamp above Date of Issue (Left) | Online Verification (Center) | Director Signature (Right) */}
+        <div className="flex items-end justify-between gap-4 px-2">
           {/* Left: Institute Stamp above Date of Issue */}
-          <div className="flex flex-col items-center text-center text-xs text-slate-700">
+          <div className="flex w-48 shrink-0 flex-col items-center text-center text-xs text-slate-700">
             <img
               src={stampUrl}
               alt="Vishwas Institute Stamp"
               crossOrigin="anonymous"
-              className="mb-1 h-24 w-24 object-contain"
+              className="mb-1 h-20 w-20 object-contain"
             />
-            <p className="font-bold text-[#0f294a]">Date of Issue: {formatDate(student.issueDate)}</p>
-            <p className="font-mono text-[11px] text-slate-500">{certId}</p>
+            <p className="font-bold leading-tight text-[#0f294a]">
+              Date of Issue: {formatDate(student.issueDate)}
+            </p>
+            <p className="mt-0.5 font-mono text-[11px] leading-tight text-slate-500">{certId}</p>
           </div>
 
           {/* Center Bottom: Online Verification Info */}
-          <div className="pb-1 text-center text-xs text-slate-700">
-            <p className="text-sm font-bold text-[#0f294a]">
+          <div className="flex-1 pb-1 text-center text-xs text-slate-700">
+            <p className="text-sm font-bold leading-snug text-[#0f294a]">
               Online Certificate Verification Available on: www.vishwasinstitute.com
             </p>
-            <p className="text-[11px] text-slate-500">UDYAM Reg. No.: {institute.udyam}</p>
+            <p className="mt-0.5 text-[11px] leading-tight text-slate-500">
+              UDYAM Reg. No.: {institute.udyam}
+            </p>
           </div>
 
           {/* Right: Transparent Director Signature */}
-          <div className="flex flex-col items-center pr-12 text-center">
-            <div className="mb-1 flex h-16 items-end justify-center">
+          <div className="flex w-52 shrink-0 flex-col items-center pr-6 text-center">
+            <div className="mb-1 flex h-14 items-end justify-center">
               {signatureUrl ? (
                 <img
                   src={signatureUrl}
                   alt="Director Signature"
                   crossOrigin="anonymous"
-                  className="h-16 object-contain"
+                  className="h-14 object-contain"
                 />
               ) : (
                 <span className="text-sm italic text-slate-400">Director</span>
               )}
             </div>
-            <div className="w-44 border-t border-slate-700 bg-white/95 pt-1 text-xs font-bold uppercase text-[#0f294a]">
+            <div className="w-44 border-t border-slate-700 bg-white pt-1 text-xs font-bold leading-tight uppercase text-[#0f294a]">
               Director
             </div>
           </div>
