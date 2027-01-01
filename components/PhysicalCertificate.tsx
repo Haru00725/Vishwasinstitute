@@ -129,10 +129,10 @@ const PhysicalCertificate = forwardRef<HTMLDivElement, Props>(function PhysicalC
               Registered Under Ministry of MSME, Government of India · REGISTRATION NO. {institute.udyam}
             </p>
 
-            <h2 className="mt-1.5 text-4xl font-black leading-tight tracking-wide text-[#0f172a]">
+            <h2 className="mt-1.5 text-4xl font-black leading-none tracking-wide text-[#0f172a]">
               Diploma
             </h2>
-            <p className="mt-1 text-xs italic leading-normal text-slate-600">
+            <p className="mt-3 text-xs italic leading-normal text-slate-600">
               This is Certificate awarded To
             </p>
 
