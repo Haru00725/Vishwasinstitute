@@ -69,9 +69,9 @@ const PhysicalCertificate = forwardRef<HTMLDivElement, Props>(function PhysicalC
             <polygon points="0,0 175,0 0,175" fill="#0e7490" />
             <polygon points="0,0 120,0 0,120" fill="#14b8a6" />
 
-            <polygon points="1123,794 903,794 1123,574" fill="#0f294a" />
-            <polygon points="1123,794 948,794 1123,619" fill="#0e7490" />
-            <polygon points="1123,794 1003,794 1123,674" fill="#14b8a6" />
+            <polygon points="1123,794 1003,794 1123,674" fill="#0f294a" />
+            <polygon points="1123,794 1033,794 1123,704" fill="#0e7490" />
+            <polygon points="1123,794 1063,794 1123,734" fill="#14b8a6" />
           </svg>
         </>
       )}
@@ -93,7 +93,7 @@ const PhysicalCertificate = forwardRef<HTMLDivElement, Props>(function PhysicalC
               src={logoUrl}
               alt={institute.name}
               crossOrigin="anonymous"
-              className="h-24 w-24 object-contain"
+              className="h-32 w-32 object-contain"
             />
           </div>
           <div className="flex justify-end pr-2">
@@ -207,7 +207,7 @@ const PhysicalCertificate = forwardRef<HTMLDivElement, Props>(function PhysicalC
           </div>
 
           {/* Right: Transparent Director Signature */}
-          <div className="flex flex-col items-center text-center pr-2">
+          <div className="flex flex-col items-center pr-12 text-center">
             <div className="mb-1 flex h-16 items-end justify-center">
               {signatureUrl ? (
                 <img
@@ -217,10 +217,10 @@ const PhysicalCertificate = forwardRef<HTMLDivElement, Props>(function PhysicalC
                   className="h-16 object-contain"
                 />
               ) : (
-                <span className="text-sm italic text-slate-400">Director Signatory</span>
+                <span className="text-sm italic text-slate-400">Director</span>
               )}
             </div>
-            <div className="w-48 border-t border-slate-700 pt-1 text-xs font-bold uppercase text-[#0f294a]">
+            <div className="w-44 border-t border-slate-700 bg-white/95 pt-1 text-xs font-bold uppercase text-[#0f294a]">
               Director
             </div>
           </div>
