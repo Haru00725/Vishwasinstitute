@@ -11,6 +11,8 @@ export interface Course {
 export interface AdmissionRequest {
   id: string;
   name: string;
+  relation: "S/O" | "D/O";
+  fatherName: string;
   photo?: string;
   course: string;
   duration: string;

@@ -106,6 +106,8 @@ create policy "Authenticated staff can update student photos"
 create table if not exists public.admission_requests (
   id uuid primary key default gen_random_uuid(),
   name text not null,
+  relation text not null default 'S/O' check (relation in ('S/O', 'D/O')),
+  father_name text not null default '',
   photo text not null default '',
   course text not null references public.courses(code) on update cascade,
   duration text not null,
@@ -116,6 +118,8 @@ create table if not exists public.admission_requests (
 );
 
 alter table public.admission_requests add column if not exists photo text not null default '';
+alter table public.admission_requests add column if not exists relation text not null default 'S/O';
+alter table public.admission_requests add column if not exists father_name text not null default '';
 
 create index if not exists idx_requests_status on public.admission_requests(status);
 

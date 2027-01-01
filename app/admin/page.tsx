@@ -507,7 +507,14 @@ export default function Admin() {
                             {r.photo && (
                               <img src={r.photo} alt={r.name} className="h-8 w-8 rounded-full object-cover" />
                             )}
-                            <span className="font-semibold text-navy">{r.name}</span>
+                            <div>
+                              <p className="font-semibold text-navy">{r.name}</p>
+                              {r.fatherName && (
+                                <p className="text-xs text-slate-500">
+                                  {r.relation} {r.fatherName}
+                                </p>
+                              )}
+                            </div>
                           </div>
                         </td>
                         <td className="p-2">{r.course}</td>

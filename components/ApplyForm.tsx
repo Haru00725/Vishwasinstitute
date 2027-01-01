@@ -7,6 +7,8 @@ const DURATION_OPTIONS = ["3 Months", "6 Months"] as const;
 
 export default function ApplyForm() {
   const [name, setName] = useState("");
+  const [relation, setRelation] = useState<"S/O" | "D/O">("S/O");
+  const [fatherName, setFatherName] = useState("");
   const [photoFile, setPhotoFile] = useState<File | null>(null);
   const [photoPreview, setPhotoPreview] = useState("");
   const [course, setCourse] = useState(courses[0].code);
@@ -33,6 +35,8 @@ export default function ApplyForm() {
       const photoUrl = photoFile ? await uploadStudentPhoto(photoFile, "requests") : undefined;
       await submitAdmissionRequest({
         name: name.trim(),
+        relation,
+        fatherName: fatherName.trim(),
         photo: photoUrl,
         course,
         duration,
@@ -41,6 +45,7 @@ export default function ApplyForm() {
       });
       setSubmitted(true);
       setName("");
+      setFatherName("");
       setPhotoFile(null);
       setPhotoPreview("");
       setAge("");
@@ -68,6 +73,29 @@ export default function ApplyForm() {
           placeholder="Enter your full name"
           value={name}
           onChange={e => setName(e.target.value)}
+          required
+        />
+      </label>
+
+      <label className="text-sm font-medium">
+        Relation
+        <select
+          className="input mt-1"
+          value={relation}
+          onChange={e => setRelation(e.target.value as "S/O" | "D/O")}
+        >
+          <option value="S/O">S/O</option>
+          <option value="D/O">D/O</option>
+        </select>
+      </label>
+
+      <label className="text-sm font-medium">
+        Father’s Name
+        <input
+          className="input mt-1"
+          placeholder="Enter father's name"
+          value={fatherName}
+          onChange={e => setFatherName(e.target.value)}
           required
         />
       </label>

@@ -278,6 +278,8 @@ export const formatDate = (d?: string) => {
 interface RequestRow {
   id: string;
   name: string;
+  relation: "S/O" | "D/O" | null;
+  father_name: string | null;
   photo: string | null;
   course: string;
   duration: string;
@@ -290,6 +292,8 @@ interface RequestRow {
 const mapRequestRow = (r: RequestRow): AdmissionRequest => ({
   id: r.id,
   name: r.name,
+  relation: r.relation || "S/O",
+  fatherName: r.father_name || "",
   photo: r.photo || undefined,
   course: r.course,
   duration: r.duration,
@@ -329,6 +333,8 @@ const initialsAvatar = (name: string) => {
 
 export async function submitAdmissionRequest(data: {
   name: string;
+  relation: "S/O" | "D/O";
+  fatherName: string;
   photo?: string;
   course: string;
   duration: string;
@@ -339,6 +345,8 @@ export async function submitAdmissionRequest(data: {
   if (sb) {
     const { error } = await sb.from("admission_requests").insert({
       name: data.name,
+      relation: data.relation,
+      father_name: data.fatherName,
       photo: data.photo || "",
       course: data.course,
       duration: data.duration,
@@ -375,8 +383,8 @@ export async function enrollFromRequest(req: AdmissionRequest): Promise<Student>
   const today = new Date().toLocaleDateString("en-CA");
   const student = await enrollStudent({
     name: req.name,
-    relation: "S/O",
-    fatherName: "—",
+    relation: req.relation || "S/O",
+    fatherName: req.fatherName || "—",
     photo: req.photo || initialsAvatar(req.name),
     course: req.course,
     duration: req.duration,
