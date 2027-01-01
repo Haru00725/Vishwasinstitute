@@ -4,6 +4,7 @@ import { courses } from "@/lib/data";
 import { submitAdmissionRequest, uploadStudentPhoto } from "@/lib/store";
 
 const DURATION_OPTIONS = ["3 Months", "6 Months"] as const;
+const SHIFT_OPTIONS = ["Morning", "Afternoon"] as const;
 
 export default function ApplyForm() {
   const [name, setName] = useState("");
@@ -13,6 +14,7 @@ export default function ApplyForm() {
   const [photoPreview, setPhotoPreview] = useState("");
   const [course, setCourse] = useState(courses[0].code);
   const [duration, setDuration] = useState<string>(courses[0].duration === "3 Months" ? "3 Months" : "6 Months");
+  const [batch, setBatch] = useState<"Morning" | "Afternoon">("Morning");
   const [age, setAge] = useState("");
   const [phone, setPhone] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -40,6 +42,7 @@ export default function ApplyForm() {
         photo: photoUrl,
         course,
         duration,
+        batch,
         age: parsedAge,
         phone: phone.trim(),
       });
@@ -171,6 +174,21 @@ export default function ApplyForm() {
           {DURATION_OPTIONS.map(d => (
             <option key={d} value={d}>
               {d}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      <label className="text-sm font-medium sm:col-span-2">
+        Shift / Batch
+        <select
+          className="input mt-1"
+          value={batch}
+          onChange={e => setBatch(e.target.value as "Morning" | "Afternoon")}
+        >
+          {SHIFT_OPTIONS.map(s => (
+            <option key={s} value={s}>
+              {s}
             </option>
           ))}
         </select>

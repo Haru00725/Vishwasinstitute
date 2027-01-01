@@ -428,8 +428,11 @@ export default function Admin() {
               </select>
             </label>
             <label className="text-sm font-medium">
-              Batch (optional)
-              <input name="batch" className="input mt-1" placeholder="e.g. Morning 9 AM" />
+              Shift / Batch
+              <select name="batch" className="input mt-1" defaultValue="Morning">
+                <option value="Morning">Morning</option>
+                <option value="Afternoon">Afternoon</option>
+              </select>
             </label>
             <label className="text-sm font-medium">
               Start date
@@ -518,7 +521,7 @@ export default function Admin() {
                           </div>
                         </td>
                         <td className="p-2">{r.course}</td>
-                        <td className="p-2">{r.duration}</td>
+                        <td className="p-2">{r.duration} · {r.batch || "Morning"}</td>
                         <td className="p-2">{r.age}</td>
                         <td className="p-2">
                           <a href={`tel:${r.phone}`} className="text-blue-700 hover:underline">

@@ -283,6 +283,7 @@ interface RequestRow {
   photo: string | null;
   course: string;
   duration: string;
+  batch: "Morning" | "Afternoon" | null;
   age: number;
   phone: string;
   status: RequestStatus;
@@ -297,6 +298,7 @@ const mapRequestRow = (r: RequestRow): AdmissionRequest => ({
   photo: r.photo || undefined,
   course: r.course,
   duration: r.duration,
+  batch: r.batch === "Afternoon" ? "Afternoon" : "Morning",
   age: r.age,
   phone: r.phone,
   status: r.status,
@@ -338,6 +340,7 @@ export async function submitAdmissionRequest(data: {
   photo?: string;
   course: string;
   duration: string;
+  batch: "Morning" | "Afternoon";
   age: number;
   phone: string;
 }): Promise<void> {
@@ -350,6 +353,7 @@ export async function submitAdmissionRequest(data: {
       photo: data.photo || "",
       course: data.course,
       duration: data.duration,
+      batch: data.batch,
       age: data.age,
       phone: data.phone,
       status: "pending",
@@ -388,7 +392,7 @@ export async function enrollFromRequest(req: AdmissionRequest): Promise<Student>
     photo: req.photo || initialsAvatar(req.name),
     course: req.course,
     duration: req.duration,
-    batch: "",
+    batch: req.batch || "Morning",
     phone: req.phone,
     startDate: today,
   });

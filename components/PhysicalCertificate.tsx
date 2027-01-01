@@ -166,6 +166,7 @@ const PhysicalCertificate = forwardRef<HTMLDivElement, Props>(function PhysicalC
             <p className="mt-1 text-[11px] font-bold uppercase text-slate-700">
               (COURSE DURATION : {student.duration.toUpperCase()}) &nbsp;·&nbsp; (COURSE PERIOD :{" "}
               {formatDate(student.startDate).toUpperCase()} TO {formatDate(student.endDate).toUpperCase()})
+              {student.batch ? ` · (SHIFT : ${student.batch.toUpperCase()})` : ""}
             </p>
 
             <p className="mt-1.5 text-sm italic text-slate-700">

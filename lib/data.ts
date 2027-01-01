@@ -73,7 +73,7 @@ export const seedStudents: Student[] = [
     fatherName: "Mahesh Patel",
     course: "Tally Prime",
     duration: "3 Months",
-    batch: "Evening",
+    batch: "Afternoon",
     startDate: "2026-11-01",
     status: "enrolled",
     photo: avatar("RP"),

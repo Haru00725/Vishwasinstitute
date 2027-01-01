@@ -111,6 +111,7 @@ create table if not exists public.admission_requests (
   photo text not null default '',
   course text not null references public.courses(code) on update cascade,
   duration text not null,
+  batch text not null default 'Morning' check (batch in ('Morning', 'Afternoon')),
   age int not null check (age > 0 and age < 120),
   phone text not null,
   status text not null default 'pending' check (status in ('pending', 'enrolled', 'dismissed')),
@@ -120,6 +121,7 @@ create table if not exists public.admission_requests (
 alter table public.admission_requests add column if not exists photo text not null default '';
 alter table public.admission_requests add column if not exists relation text not null default 'S/O';
 alter table public.admission_requests add column if not exists father_name text not null default '';
+alter table public.admission_requests add column if not exists batch text not null default 'Morning';
 
 create index if not exists idx_requests_status on public.admission_requests(status);
 

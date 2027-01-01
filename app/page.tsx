@@ -65,7 +65,7 @@ export default function Home() {
       <section id="about" className="bg-mintSoft py-12">
         <div className="wrap grid gap-6 sm:grid-cols-3">
           {[
-            ["Flexible Batch Schedule", "Morning, afternoon, and evening batches tailored for students and working learners."],
+            ["Flexible Batch Schedule", "Morning and afternoon batches tailored for students and working learners."],
             ["Instructor-Led Lab Advantage", "One-on-one practical guidance on MS Office, Tally Prime + GST, and real projects."],
             ["QR-Verified Certificates", "Every graduate receives a physical certificate with a QR code linked to their E-Certificate."],
           ].map(([title, desc]) => (

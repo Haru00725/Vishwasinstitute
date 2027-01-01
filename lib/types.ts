@@ -16,6 +16,7 @@ export interface AdmissionRequest {
   photo?: string;
   course: string;
   duration: string;
+  batch: "Morning" | "Afternoon";
   age: number;
   phone: string;
   status: RequestStatus;
