@@ -9,14 +9,21 @@ export default function Home() {
 
       {/* Hero Start Banner */}
       <section className="relative overflow-hidden bg-[#0a2b21] text-white">
+        {/* Mobile/iOS portrait banner */}
+        <img
+          src="/images/hero-banner-mobile.png"
+          alt="Students learning at Vishwas Institute"
+          className="absolute inset-0 h-full w-full object-cover object-top opacity-90 sm:hidden"
+        />
+        {/* Desktop/tablet landscape banner */}
         <img
           src="/images/hero-banner.png"
           alt="Students learning at Vishwas Institute"
-          className="absolute inset-0 h-full w-full object-cover object-right opacity-85"
+          className="absolute inset-0 hidden h-full w-full object-cover object-right opacity-85 sm:block"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#08241b]/95 via-[#0a2e23]/80 to-[#0a2e23]/25" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#08241b]/95 via-[#0a2e23]/80 to-[#0a2e23]/30 sm:bg-gradient-to-r sm:from-[#08241b]/95 sm:via-[#0a2e23]/80 sm:to-[#0a2e23]/25" />
 
-        <div className="wrap relative z-10 py-20 sm:py-28">
+        <div className="wrap relative z-10 pb-14 pt-36 sm:py-28">
           <p className="mb-4 inline-block rounded border border-mint/40 bg-white/10 px-3 py-1 text-xs font-medium text-mint">
             {institute.badge}
           </p>

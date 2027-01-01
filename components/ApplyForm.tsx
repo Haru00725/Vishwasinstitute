@@ -57,6 +57,33 @@ export default function ApplyForm() {
     }
   }
 
+  if (submitted) {
+    return (
+      <div className="card space-y-4 py-10 text-center">
+        <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-mintSoft text-2xl font-bold text-forest">
+          ✓
+        </div>
+        <h3 className="text-2xl font-bold text-navy">Application Submitted Successfully!</h3>
+        <p className="mx-auto max-w-md text-sm leading-relaxed text-slate-600">
+          Thank you for applying to <b>Vishwas Institute</b>. Our admissions team has received your details and will
+          reach out to you shortly to confirm your batch and enrollment.
+        </p>
+        <div className="flex flex-wrap justify-center gap-3 pt-2">
+          <a href="/" className="btn-navy text-sm">
+            Back to Home
+          </a>
+          <button
+            type="button"
+            onClick={() => setSubmitted(false)}
+            className="btn border border-slate-300 bg-white text-sm text-forest hover:bg-slate-50"
+          >
+            Submit Another Application
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <form onSubmit={handleSubmit} className="card grid gap-4 sm:grid-cols-2">
       <div className="sm:col-span-2">
@@ -178,11 +205,6 @@ export default function ApplyForm() {
       {error && (
         <p className="text-sm text-red-600 sm:col-span-2" role="alert">
           {error}
-        </p>
-      )}
-      {submitted && (
-        <p className="rounded-md bg-green-50 p-3 text-sm font-medium text-green-800 sm:col-span-2">
-          Thank you! Your admission request has been sent. Our staff will contact you shortly to confirm enrollment.
         </p>
       )}
 
