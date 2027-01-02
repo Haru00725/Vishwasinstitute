@@ -40,7 +40,6 @@ const PhysicalCertificate = forwardRef<HTMLDivElement, Props>(function PhysicalC
   }, [certId]);
 
   const resolvedCourse = courseInfo ?? defaultCourses.find(c => c.code === student.course);
-  const courseCodeDisplay = (resolvedCourse?.code || student.course).toUpperCase();
   const courseDisplay = (resolvedCourse ? resolvedCourse.title : student.course).toUpperCase();
   const durationDisplay = (resolvedCourse?.duration || student.duration).toUpperCase();
 
@@ -135,10 +134,7 @@ const PhysicalCertificate = forwardRef<HTMLDivElement, Props>(function PhysicalC
             >
               Certificate
             </h2>
-            <p className="mt-1.5 text-lg font-extrabold tracking-widest text-[#0f172a] uppercase">
-              {courseCodeDisplay}
-            </p>
-            <p className="mt-1.5 text-sm italic leading-normal text-slate-600">
+            <p className="mt-2 text-sm italic leading-normal text-slate-600">
               This Certificate is awarded to
             </p>
 
