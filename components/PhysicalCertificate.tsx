@@ -1,7 +1,7 @@
 "use client";
 import { forwardRef, useEffect, useState } from "react";
 import QRCode from "qrcode";
-import { institute } from "@/lib/data";
+import { courses as defaultCourses, institute } from "@/lib/data";
 import { formatDate, getVerificationUrl } from "@/lib/store";
 import type { Course, Student } from "@/lib/types";
 
@@ -41,7 +41,10 @@ const PhysicalCertificate = forwardRef<HTMLDivElement, Props>(function PhysicalC
     QRCode.toDataURL(url, { width: 400, margin: 2, errorCorrectionLevel: "M" }).then(setQrSrc);
   }, [certId]);
 
-  const courseDisplay = (courseInfo ? courseInfo.title : student.course).toUpperCase();
+  const resolvedCourse = courseInfo ?? defaultCourses.find(c => c.code === student.course);
+  const courseDisplay = (resolvedCourse ? resolvedCourse.title : student.course).toUpperCase();
+  const durationDisplay = (resolvedCourse?.duration || student.duration).toUpperCase();
+  const certTitle = `${resolvedCourse?.code || student.course} Certificate`;
 
   return (
     <div
@@ -130,7 +133,7 @@ const PhysicalCertificate = forwardRef<HTMLDivElement, Props>(function PhysicalC
             </p>
 
             <h2 className="mt-1.5 text-4xl font-black leading-none tracking-wide text-[#0f172a]">
-              Diploma
+              {certTitle}
             </h2>
             <p className="mt-3 text-xs italic leading-normal text-slate-600">
               This is Certificate awarded To
@@ -149,7 +152,7 @@ const PhysicalCertificate = forwardRef<HTMLDivElement, Props>(function PhysicalC
               {courseDisplay}
             </p>
             <p className="mt-1 text-[11px] font-bold leading-snug uppercase text-slate-700">
-              (COURSE DURATION : {student.duration.toUpperCase()}) · (COURSE PERIOD :{" "}
+              (COURSE DURATION : {durationDisplay}) · (COURSE PERIOD :{" "}
               {formatDate(student.startDate).toUpperCase()} TO {formatDate(student.endDate).toUpperCase()})
               {student.batch ? ` · (SHIFT : ${student.batch.toUpperCase()})` : ""}
             </p>
