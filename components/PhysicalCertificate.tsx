@@ -42,9 +42,9 @@ const PhysicalCertificate = forwardRef<HTMLDivElement, Props>(function PhysicalC
   }, [certId]);
 
   const resolvedCourse = courseInfo ?? defaultCourses.find(c => c.code === student.course);
+  const courseCodeDisplay = (resolvedCourse?.code || student.course).toUpperCase();
   const courseDisplay = (resolvedCourse ? resolvedCourse.title : student.course).toUpperCase();
   const durationDisplay = (resolvedCourse?.duration || student.duration).toUpperCase();
-  const certTitle = `${resolvedCourse?.code || student.course} Certificate`;
 
   return (
     <div
@@ -89,15 +89,21 @@ const PhysicalCertificate = forwardRef<HTMLDivElement, Props>(function PhysicalC
         </div>
       </div>
 
-      <div className="relative z-10 flex h-full flex-col justify-between px-14 pb-9 pt-7">
-        {/* Top Row: Centered Larger Vishwas Institute Logo + MSME Logo on Right */}
-        <div className="relative flex h-28 items-center justify-center">
+      <div className="relative z-10 flex h-full flex-col justify-between px-14 pb-8 pt-6">
+        {/* Top Row: Centered Larger Vishwas Institute Logo + Institute Title moved up + MSME Logo on Right */}
+        <div className="relative flex flex-col items-center">
           <img
             src={logoUrl}
             alt={institute.name}
             crossOrigin="anonymous"
-            className="h-32 w-32 object-contain"
+            className="h-28 w-28 object-contain"
           />
+          <h1 className="mt-1 text-3xl font-black leading-tight tracking-wide text-[#0f172a] uppercase">
+            {institute.name}
+          </h1>
+          <p className="text-[11px] font-semibold leading-tight text-slate-700">
+            Registered Under Ministry of MSME, Government of India · REGISTRATION NO. {institute.udyam}
+          </p>
           <img
             src={msmeUrl}
             alt="MSME"
@@ -106,7 +112,7 @@ const PhysicalCertificate = forwardRef<HTMLDivElement, Props>(function PhysicalC
           />
         </div>
 
-        {/* Middle Row: QR (Left) + Institute & Diploma Content (Center) + Photo (Right) */}
+        {/* Middle Row: QR (Left) + Certificate Heading & Student Details (Center) + Photo (Right) */}
         <div className="flex items-center justify-between gap-6">
           {/* Left: Certificate No & QR */}
           <div className="flex w-40 shrink-0 flex-col items-center text-center">
@@ -123,20 +129,19 @@ const PhysicalCertificate = forwardRef<HTMLDivElement, Props>(function PhysicalC
             </p>
           </div>
 
-          {/* Center: Institute Title above Diploma + Student & Course Details */}
+          {/* Center: Certificate in Blackletter + Course Code + Awarded To + Student & Course Details */}
           <div className="min-w-0 flex-1 text-center">
-            <h1 className="text-3xl font-black leading-tight tracking-wide text-[#0f172a] uppercase">
-              {institute.name}
-            </h1>
-            <p className="mt-0.5 text-[11px] font-semibold leading-tight text-slate-700">
-              Registered Under Ministry of MSME, Government of India · REGISTRATION NO. {institute.udyam}
-            </p>
-
-            <h2 className="mt-1.5 text-4xl font-black leading-none tracking-wide text-[#0f172a]">
-              {certTitle}
+            <h2
+              style={{ fontFamily: "var(--font-blackletter), Georgia, serif" }}
+              className="text-5xl leading-none tracking-wide text-[#0f172a]"
+            >
+              Certificate
             </h2>
-            <p className="mt-3 text-xs italic leading-normal text-slate-600">
-              This is Certificate awarded To
+            <p className="mt-1.5 text-base font-extrabold tracking-widest text-[#0e7490] uppercase">
+              {courseCodeDisplay}
+            </p>
+            <p className="mt-1.5 text-xs italic leading-normal text-slate-600">
+              This Certificate is awarded to
             </p>
 
             <div className="mx-auto my-2 h-[2px] w-[520px] max-w-full bg-slate-800" />
