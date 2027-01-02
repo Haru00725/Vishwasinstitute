@@ -13,11 +13,11 @@ create table if not exists public.courses (
 
 -- Seed default courses
 insert into public.courses (code, title, duration, topics) values
-  ('DCA', 'Diploma in Computer Applications', '6 Months', 'Fundamentals, MS Office, Internet, Typing'),
-  ('ADCA', 'Advanced Diploma in Computer Applications', '6 Months', 'MS Office, Tally, DTP, Programming Basics'),
-  ('Tally Prime', 'Tally Prime', '3 Months', 'Vouchers, Inventory, Accounting, Payroll'),
-  ('Tally + GST', 'Tally + GST', '3 Months', 'Tally Prime with GST Billing, Returns & Taxation'),
-  ('Basic', 'Basic Computer (Excel, MS Office, PowerPoint)', '3 Months', 'MS Word, Excel, PowerPoint, Computer Basics')
+  ('DCA', 'Diploma in Computer Applications', '8 Months', 'Fundamentals, MS Office, Internet, Typing'),
+  ('ADCA', 'Advanced Diploma in Computer Applications', '10 Months', 'MS Office, Tally, DTP, Programming Basics'),
+  ('Tally Prime', 'Tally Prime', '4 Months', 'Vouchers, Inventory, Accounting, Payroll'),
+  ('Tally + GST', 'Tally + GST', '4 Months', 'Tally Prime with GST Billing, Returns & Taxation'),
+  ('Basic', 'Basic Computer (Excel, MS Office, PowerPoint)', '3 - 4 Months', 'MS Word, Excel, PowerPoint, Computer Basics')
 on conflict (code) do update set
   title = excluded.title,
   duration = excluded.duration,

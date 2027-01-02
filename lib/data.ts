@@ -11,11 +11,11 @@ export const institute = {
 };
 
 export const courses: Course[] = [
-  { code: "DCA", title: "Diploma in Computer Applications", duration: "6 Months", topics: "Fundamentals, MS Office, Internet, Typing" },
-  { code: "ADCA", title: "Advanced Diploma in Computer Applications", duration: "6 Months", topics: "MS Office, Tally, DTP, Programming Basics" },
-  { code: "Tally Prime", title: "Tally Prime", duration: "3 Months", topics: "Vouchers, Inventory, Accounting, Payroll" },
-  { code: "Tally + GST", title: "Tally + GST", duration: "3 Months", topics: "Tally Prime with GST Billing, Returns & Taxation" },
-  { code: "Basic", title: "Basic Computer (Excel, MS Office, PowerPoint)", duration: "3 Months", topics: "MS Word, Excel, PowerPoint, Computer Basics" },
+  { code: "DCA", title: "Diploma in Computer Applications", duration: "8 Months", topics: "Fundamentals, MS Office, Internet, Typing" },
+  { code: "ADCA", title: "Advanced Diploma in Computer Applications", duration: "10 Months", topics: "MS Office, Tally, DTP, Programming Basics" },
+  { code: "Tally Prime", title: "Tally Prime", duration: "4 Months", topics: "Vouchers, Inventory, Accounting, Payroll" },
+  { code: "Tally + GST", title: "Tally + GST", duration: "4 Months", topics: "Tally Prime with GST Billing, Returns & Taxation" },
+  { code: "Basic", title: "Basic Computer (Excel, MS Office, PowerPoint)", duration: "3 - 4 Months", topics: "MS Word, Excel, PowerPoint, Computer Basics" },
 ];
 
 const avatar = (t: string) => "data:image/svg+xml," + encodeURIComponent(
@@ -51,16 +51,16 @@ const completed = (
 });
 
 export const seedStudents: Student[] = [
-  completed("CERT2026001", "Rahul Sharma", "S/O", "Suresh Sharma", "ADCA", "6 Months", "2026-01-01", "2026-06-30", 86.5, "A+"),
-  completed("CERT2026002", "Priya Verma", "D/O", "Anil Verma", "Tally + GST", "3 Months", "2026-05-01", "2026-07-31", 78, "A"),
-  completed("CERT2026003", "Aman Khan", "S/O", "Imran Khan", "DCA", "6 Months", "2026-01-05", "2026-07-04", 68, "B"),
+  completed("CERT2026001", "Rahul Sharma", "S/O", "Suresh Sharma", "ADCA", "10 Months", "2025-07-01", "2026-04-30", 86.5, "A+"),
+  completed("CERT2026002", "Priya Verma", "D/O", "Anil Verma", "Tally + GST", "4 Months", "2026-04-01", "2026-07-31", 78, "A"),
+  completed("CERT2026003", "Aman Khan", "S/O", "Imran Khan", "DCA", "8 Months", "2026-01-05", "2026-09-04", 68, "B"),
   {
     id: "ENR-2026-001",
     name: "Neha Gupta",
     relation: "D/O",
     fatherName: "Rajesh Gupta",
     course: "Basic",
-    duration: "3 Months",
+    duration: "3 - 4 Months",
     batch: "Morning",
     startDate: "2026-10-01",
     status: "enrolled",
@@ -72,7 +72,7 @@ export const seedStudents: Student[] = [
     relation: "S/O",
     fatherName: "Mahesh Patel",
     course: "Tally Prime",
-    duration: "3 Months",
+    duration: "4 Months",
     batch: "Afternoon",
     startDate: "2026-11-01",
     status: "enrolled",

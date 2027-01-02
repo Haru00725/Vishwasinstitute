@@ -21,7 +21,7 @@ import {
 import type { AdmissionRequest, Course, Student, StudentStatus } from "@/lib/types";
 
 const DEMO_PIN = "1234";
-const DURATION_OPTIONS = ["3 Months", "6 Months"] as const;
+const DURATION_OPTIONS = ["3 Months", "3 - 4 Months", "4 Months", "6 Months", "8 Months", "10 Months"] as const;
 const gradeFor = (p: number) => (p >= 85 ? "A+" : p >= 75 ? "A" : p >= 60 ? "B" : p >= 45 ? "C" : "D");
 
 function computeEndDate(startDate: string, duration: string): string {
@@ -59,7 +59,7 @@ export default function Admin() {
   const [photoFile, setPhotoFile] = useState<File | null>(null);
   const [photoPreview, setPhotoPreview] = useState("");
   const [course, setCourse] = useState("DCA");
-  const [duration, setDuration] = useState("6 Months");
+  const [duration, setDuration] = useState("8 Months");
   const [formError, setFormError] = useState("");
   const [saving, setSaving] = useState(false);
 
@@ -102,7 +102,7 @@ export default function Admin() {
     setRequests(rList);
     if (cList.length > 0 && !cList.some(c => c.code === course)) {
       setCourse(cList[0].code);
-      setDuration(cList[0].duration === "3 Months" ? "3 Months" : "6 Months");
+      setDuration(cList[0].duration);
     }
   }
 
@@ -407,7 +407,7 @@ export default function Admin() {
                 onChange={e => {
                   setCourse(e.target.value);
                   const found = courses.find(c => c.code === e.target.value);
-                  if (found) setDuration(found.duration === "3 Months" ? "3 Months" : "6 Months");
+                  if (found) setDuration(found.duration);
                 }}
               >
                 {courses.map(c => (

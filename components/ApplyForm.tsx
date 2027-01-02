@@ -3,7 +3,7 @@ import { useState } from "react";
 import { courses } from "@/lib/data";
 import { submitAdmissionRequest, uploadStudentPhoto } from "@/lib/store";
 
-const DURATION_OPTIONS = ["3 Months", "6 Months"] as const;
+const DURATION_OPTIONS = ["3 Months", "3 - 4 Months", "4 Months", "6 Months", "8 Months", "10 Months"] as const;
 const SHIFT_OPTIONS = ["Morning", "Afternoon"] as const;
 
 export default function ApplyForm() {
@@ -13,7 +13,7 @@ export default function ApplyForm() {
   const [photoFile, setPhotoFile] = useState<File | null>(null);
   const [photoPreview, setPhotoPreview] = useState("");
   const [course, setCourse] = useState(courses[0].code);
-  const [duration, setDuration] = useState<string>(courses[0].duration === "3 Months" ? "3 Months" : "6 Months");
+  const [duration, setDuration] = useState<string>(courses[0].duration);
   const [batch, setBatch] = useState<"Morning" | "Afternoon">("Morning");
   const [age, setAge] = useState("");
   const [phone, setPhone] = useState("");
@@ -157,7 +157,7 @@ export default function ApplyForm() {
           onChange={e => {
             setCourse(e.target.value);
             const found = courses.find(c => c.code === e.target.value);
-            if (found) setDuration(found.duration === "3 Months" ? "3 Months" : "6 Months");
+            if (found) setDuration(found.duration);
           }}
         >
           {courses.map(c => (
